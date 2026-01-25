@@ -1,0 +1,10 @@
+{% extends "home.html" %}
+{% block content %}
+<h2>Create Account</h2>
+<form method="POST" action="{{ url_for('register') }}">
+    <input type="text" name="username" placeholder="Enter Username" required>
+    <input type="password" name="pin" placeholder="Enter PIN" required>
+    <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+{% endblock %}

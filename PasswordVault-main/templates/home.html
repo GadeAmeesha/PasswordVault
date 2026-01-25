@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Vault</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Welcome to Password Vault 🔐</h1>
+    <p>Securely store and manage your passwords.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    <a class="btn" href="{{ url_for('register') }}">Register</a>
+    <a class="btn" href="{{ url_for('login') }}">Login</a>
+    {% endblock %}
+</div>
+</body>
+</html>

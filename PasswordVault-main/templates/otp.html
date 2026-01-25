@@ -1,0 +1,9 @@
+{% extends "home.html" %}
+{% block content %}
+<h2>OTP Verification</h2>
+<p>Enter the OTP from your Authenticator app</p>
+<form method="POST" action="{{ url_for('otp') }}">
+    <input type="text" name="otp" placeholder="Enter OTP" required>
+    <button type="submit">Verify</button>
+</form>
+{% endblock %}

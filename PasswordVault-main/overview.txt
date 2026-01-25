@@ -1,0 +1,105 @@
+                                    Password Vault Flask App
+Project Overview
+
+Password Vault is a secure web application built using Flask. It allows users to register, login, and store their website passwords safely with encryption. Two-factor authentication (TOTP/Google Authenticator) is used for extra security.
+
+Features
+
+User Registration with username, PIN, and secret key generation
+
+Login with username + PIN
+
+Two-Factor Authentication (OTP) using Google Authenticator
+
+Encrypted Password Storage with Fernet symmetric encryption
+
+Dashboard to view decrypted saved passwords
+
+Add New Passwords securely
+
+Logout with session clear
+
+Tech Stack
+
+Backend: Python, Flask
+
+Database: SQLite
+
+Encryption: Fernet (symmetric encryption)
+
+2FA: pyotp (TOTP / HMAC-SHA1)
+
+QR Code: qrcode + base64
+
+Frontend: HTML, Jinja2 Templates
+
+
+Workflow
+
+Registration
+
+User enters username + PIN
+
+Server generates secret key
+
+QR code displayed → scanned in Google Authenticator
+
+Login
+
+User enters username + PIN
+
+Server verifies credentials → redirects to OTP page
+
+OTP Verification
+
+Google Authenticator generates 6-digit OTP
+
+Server verifies OTP using pyotp and secret key
+
+Dashboard
+
+Fetch encrypted passwords from DB
+
+Decrypt passwords using Fernet
+
+Display website + password
+
+Add Password
+
+User enters website + password
+
+Password encrypted → saved in DB
+
+Logout
+
+Session cleared → user logged out
+
+Security
+
+Passwords encrypted in database using Fernet
+
+Secret keys used for TOTP (HMAC-SHA1)
+
+Sessions protected with app.secret_key
+
+QR codes generated in memory and encoded as base64
+
+How OTP Works
+
+Secret key + current time → HMAC-SHA1 → 6-digit OTP
+
+Authenticator app and server generate same OTP independently
+
+OTP valid only for 30 seconds
+
+How to Use
+
+Register a new user → scan QR in Google Authenticator
+
+Login using username + PIN
+
+Enter OTP from Google Authenticator
+
+Access dashboard → view or add passwords
+
+Logout when done

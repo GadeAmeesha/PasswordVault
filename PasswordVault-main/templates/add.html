@@ -1,0 +1,10 @@
+{% extends "home.html" %}
+{% block content %}
+<h2>Add New Password</h2>
+<form method="POST" action="{{ url_for('add') }}">
+    <input type="text" name="website" placeholder="Website/App" required>
+    <input type="text" name="password" placeholder="Password" required>
+    <button type="submit">Save</button>
+</form>
+<a class="btn" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}
